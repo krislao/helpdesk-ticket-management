@@ -1,3 +1,5 @@
+using HelpDesk.Api.Middleware;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -27,6 +29,8 @@ if (app.Environment.IsDevelopment())
 app.UseCors("AllowReactFrontend");
 
 app.UseHttpsRedirection();
+
+app.UseMiddleware<RequestTrackingMiddleware>();
 
 app.UseAuthorization();
 
