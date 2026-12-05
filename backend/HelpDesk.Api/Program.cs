@@ -1,11 +1,8 @@
-using HelpDesk.Api.Extensions;
 using HelpDesk.Api.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddTransient<RequestTrackingMiddleware>();
-
 builder.Services.AddControllers();
 builder.Services.AddCors(options =>
 {

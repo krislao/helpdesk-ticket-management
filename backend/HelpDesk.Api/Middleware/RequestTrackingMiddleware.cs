@@ -2,16 +2,18 @@
 
 namespace HelpDesk.Api.Middleware;
 
-public class RequestTrackingMiddleware : IMiddleware
+public class RequestTrackingMiddleware
 {
+    private readonly RequestDelegate _next;
     private readonly ILogger<RequestTrackingMiddleware> _logger;
 
-    public RequestTrackingMiddleware(ILogger<RequestTrackingMiddleware> logger)
+    public RequestTrackingMiddleware(RequestDelegate next, ILogger<RequestTrackingMiddleware> logger)
     {
-        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
+        _next = next;
+        _logger = logger;
     }
 
-    public async Task InvokeAsync(HttpContext context, RequestDelegate next)
+    public async Task Invoke(HttpContext context)
     {
         var stopwatch = Stopwatch.StartNew();
         var requestId = context.TraceIdentifier;
@@ -30,7 +32,7 @@ public class RequestTrackingMiddleware : IMiddleware
 
         try
         {
-            await next(context);
+            await _next(context);
         }
         finally
         {
