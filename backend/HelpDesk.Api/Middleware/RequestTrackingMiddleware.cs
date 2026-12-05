@@ -2,32 +2,38 @@
 
 namespace HelpDesk.Api.Middleware;
 
-public class RequestTrackingMiddleware
+public class RequestTrackingMiddleware : IMiddleware
 {
-    private readonly RequestDelegate _next;
     private readonly ILogger<RequestTrackingMiddleware> _logger;
 
-    public RequestTrackingMiddleware(RequestDelegate next, ILogger<RequestTrackingMiddleware> logger)
+    public RequestTrackingMiddleware(ILogger<RequestTrackingMiddleware> logger)
     {
-        _next = next;
-        _logger = logger;
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
-    public async Task InvokeAsync(HttpContext context)
+    public async Task InvokeAsync(HttpContext context, RequestDelegate next)
     {
         var stopwatch = Stopwatch.StartNew();
         var requestId = context.TraceIdentifier;
 
         context.Response.Headers["X-Request-Id"] = requestId;
 
-        try
-        {
-            await _next(context);
-        }
-        finally
+        // Register callback before the response starts
+        context.Response.OnStarting(() =>
         {
             stopwatch.Stop();
 
+            context.Response.Headers["X-Response-Time"] = $"{stopwatch.ElapsedMilliseconds}ms";
+
+            return Task.CompletedTask;
+        });
+
+        try
+        {
+            await next(context);
+        }
+        finally
+        {
             _logger.LogInformation(
                 $"HTTP {context.Request.Method} {context.Request.Path} responded {context.Response.StatusCode} " +
                 $"in {stopwatch.ElapsedMilliseconds}ms. RequestId: {requestId}"
@@ -35,3 +41,12 @@ public class RequestTrackingMiddleware
         }
     }
 }
+
+public static class RequestTrackingMiddlewareExtension
+{
+    public static IApplicationBuilder UseRequestTrackingMiddleware(this IApplicationBuilder app)
+    {
+        return app.UseMiddleware<RequestTrackingMiddleware>();
+    }
+}
+

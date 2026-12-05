@@ -28,14 +28,16 @@ The application uses a separate frontend and backend architecture.
 
 ## Repository Structure
 
+```
 helpdesk-ticket-management/
-|-- backend/
-| |-- HelpDesk.Api/
-| |-- HelpDesk.Application/
-| |-- HelpDesk.Domain/
-| |-- HelpDesk.Infrastructure/
-|-- frontend/
-|-- README.md
+├── backend/
+|   ├── HelpDesk.Api/
+|   ├── HelpDesk.Application/
+|   ├── HelpDesk.Domain/
+|   ├── HelpDesk.Infrastructure/
+├── frontend/
+├── README.md
+```
 
 ## Running the Application
 
@@ -57,12 +59,23 @@ helpdesk-ticket-management/
 3. npm run dev
 4. Open your browser and navigate to: http://localhost:5173/
 
-## API Health Check
+## Middleware
 
-GET /api/health
+1. Custom Request Tracking middleware to record:
+   - HTTP method
+   - Request path
+   - Response status code
+   - Request processing duration
+   - Request tracking identifier
 
-Expected response:
-{
-"status": "Healthy",
-"application": "HelpDesk API"
-}
+## API Endpoints
+
+### Health Check
+
+GET `/api/health` - Checks API health
+
+### System Diagnostics
+
+GET `/api/system` - Returns application information
+GET `/api/system/ping` - Checks API responsiveness
+GET `/api/system/echo/{value}` - Tests route parameters
