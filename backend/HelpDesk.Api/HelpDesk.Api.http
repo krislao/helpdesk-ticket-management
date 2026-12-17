@@ -14,3 +14,19 @@ Accept: application/json
 ### Test route parameter
 GET {{HelpDesk.Api_HostAddress}}/api/system/echo/helloworld!
 Accept: application/json
+
+### Retrieve all tickets
+GET {{HelpDesk.Api_HostAddress}}/api/tickets
+
+### Retrieve a ticket
+GET {{HelpDesk.Api_HostAddress}}/api/tickets/3a2ebbcc-554b-43a5-b388-65dc7d509797
+
+### Create a ticket
+POST {{HelpDesk.Api_HostAddress}}/api/tickets
+Content-Type: application/json
+
+{
+  "title": "Unable to login.",
+  "description": "I cannot access my account.",
+  "priority": "Severe"
+}

@@ -25,9 +25,9 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseCors("AllowReactFrontend");
-
 app.UseHttpsRedirection();
+
+app.UseCors("AllowReactFrontend");
 
 app.UseRequestTrackingMiddleware();
 
