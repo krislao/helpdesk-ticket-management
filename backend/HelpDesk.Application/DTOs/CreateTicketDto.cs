@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace HelpDesk.Application.DTOs.Tickets;
+namespace HelpDesk.Application.DTOs;
 
-public class CreateTicketRequest
+public class CreateTicketDto
 {
     [Required]
     [StringLength(150, MinimumLength = 5)]

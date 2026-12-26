@@ -1,4 +1,5 @@
-﻿using HelpDesk.Application.DTOs.Tickets;
+﻿using HelpDesk.Application.DTOs;
+using HelpDesk.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HelpDesk.Api.Controllers;
@@ -7,18 +8,23 @@ namespace HelpDesk.Api.Controllers;
 [ApiController]
 public class TicketsController : ControllerBase
 {
-    private static readonly List<TicketResponse> Tickets = [];
+    private readonly ITicketService _ticketService;
+
+    public TicketsController(ITicketService ticketService)
+    {
+        _ticketService = ticketService;
+    }
 
     [HttpGet]
-    public ActionResult<IEnumerable<TicketResponse>> GetAll()
+    public ActionResult<IEnumerable<TicketDto>> GetTickets()
     {
-        return Ok(Tickets);
+        return Ok(_ticketService.GetAllTickets());
     }
 
     [HttpGet("{id:guid}")]
-    public ActionResult<TicketResponse> GetById(Guid id)
+    public ActionResult<TicketDto> GetTicketById(Guid id)
     {
-        var ticket = Tickets.FirstOrDefault(ticket => ticket.Id == id);
+        var ticket = _ticketService.GetTicketById(id);
         if (ticket is null)
         {
             return NotFound();
@@ -28,21 +34,11 @@ public class TicketsController : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult<TicketResponse> Create([FromBody] CreateTicketRequest request)
+    public ActionResult<TicketDto> CreateTicket([FromBody] CreateTicketDto request)
     {
-        TicketResponse ticket = new()
-        {
-            Id = Guid.NewGuid(),
-            Title = request.Title,
-            Description = request.Description,
-            Priority = request.Priority,
-            Status = "Open",
-            CreatedAt = DateTime.UtcNow
-        };
+        TicketDto ticket = _ticketService.CreateTicket(request);
 
-        Tickets.Add(ticket);
-
-        return CreatedAtAction(nameof(GetById), new { id = ticket.Id }, ticket);
+        return CreatedAtAction(nameof(GetTicketById), new { id = ticket.Id }, ticket);
     }
 
 }

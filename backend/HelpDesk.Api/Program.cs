@@ -1,4 +1,6 @@
 using HelpDesk.Api.Middleware;
+using HelpDesk.Application.Interfaces;
+using HelpDesk.Application.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +15,7 @@ builder.Services.AddCors(options =>
                 .AllowAnyMethod();
     });
 });
+builder.Services.AddScoped<ITicketService, TicketService>();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();

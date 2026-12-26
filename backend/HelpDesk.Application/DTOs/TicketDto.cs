@@ -1,6 +1,6 @@
-﻿namespace HelpDesk.Application.DTOs.Tickets;
+﻿namespace HelpDesk.Application.DTOs;
 
-public class TicketResponse
+public class TicketDto
 {
     public Guid Id { get; set; }
     public string Title { get; set; } = string.Empty;
