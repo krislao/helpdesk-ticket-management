@@ -30,3 +30,6 @@ Content-Type: application/json
   "description": "I cannot access my account.",
   "priority": "Severe"
 }
+
+### Database connection diagnostics
+GET {{HelpDesk.Api_HostAddress}}/api/diagnostics/database

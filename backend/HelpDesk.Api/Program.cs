@@ -59,4 +59,22 @@ app.MapGet("/api/health", () =>
     });
 });
 
+//database connectivity check endpoint
+app.MapGet("/api/diagnostics/database", async (HelpDeskDbContext dbContext) =>
+{
+    bool canConnect = await dbContext.Database.CanConnectAsync();
+    var categories = await dbContext.TicketCategories
+                        .AsNoTracking()
+                        .OrderBy(c => c.Name)
+                        .Select(c => new { c.Id, c.Name })
+                        .ToListAsync();
+
+    return Results.Ok(new
+    {
+        DatabaseConnected = canConnect,
+        CategoryCount = categories.Count,
+        Categories = categories
+    });
+});
+
 app.Run();
