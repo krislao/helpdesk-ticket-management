@@ -1,6 +1,8 @@
 using HelpDesk.Api.Middleware;
 using HelpDesk.Application.Interfaces;
 using HelpDesk.Application.Services;
+using HelpDesk.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,6 +22,10 @@ builder.Services.AddScoped<ITicketService, TicketService>();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+var connectionString = builder.Configuration
+                .GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Database connection string is missing.");
+builder.Services.AddDbContext<HelpDeskDbContext>(options => options.UseSqlServer(connectionString));
 
 var app = builder.Build();
 
