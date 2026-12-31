@@ -85,6 +85,9 @@ namespace HelpDesk.Infrastructure.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -100,6 +103,7 @@ namespace HelpDesk.Infrastructure.Migrations
                             Id = new Guid("f3a59c6a-2fa9-47f0-bf13-71d13f02176a"),
                             CreatedAt = new DateTime(2026, 12, 29, 10, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Technical issues and troubleshooting",
+                            IsActive = false,
                             Name = "Technical Support"
                         },
                         new
@@ -107,6 +111,7 @@ namespace HelpDesk.Infrastructure.Migrations
                             Id = new Guid("512f2b9c-c16d-4cd1-a409-0ec5f6a6c7dd"),
                             CreatedAt = new DateTime(2026, 12, 29, 10, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Account access and authentication",
+                            IsActive = false,
                             Name = "Account Issues"
                         },
                         new
@@ -114,6 +119,7 @@ namespace HelpDesk.Infrastructure.Migrations
                             Id = new Guid("1944de46-e965-4b52-9715-2ddffe77dc1a"),
                             CreatedAt = new DateTime(2026, 12, 29, 10, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Payment and billing concerns",
+                            IsActive = false,
                             Name = "Billing"
                         },
                         new
@@ -121,6 +127,7 @@ namespace HelpDesk.Infrastructure.Migrations
                             Id = new Guid("5af153c2-06ab-4911-8dbc-d7c8c6e75c75"),
                             CreatedAt = new DateTime(2026, 12, 29, 10, 0, 0, 0, DateTimeKind.Utc),
                             Description = "General questions and requests",
+                            IsActive = false,
                             Name = "General Inquiry"
                         });
                 });
