@@ -77,4 +77,23 @@ app.MapGet("/api/diagnostics/database", async (HelpDeskDbContext dbContext) =>
     });
 });
 
+//Retrieve all categories
+app.MapGet("/api/categories", async (HelpDeskDbContext dbContext) =>
+{
+    var categories = await dbContext.TicketCategories
+                        .AsNoTracking()
+                        .OrderBy(c => c.Name)
+                        .ToListAsync();
+
+    return Results.Ok(categories);
+});
+
+//Retrieve category by ID
+app.MapGet("/api/categories/{categoryId:guid}", async (Guid categoryId, HelpDeskDbContext dbContext) =>
+{
+    var category = await dbContext.TicketCategories.FirstOrDefaultAsync(c => c.Id == categoryId);
+
+    return Results.Ok(category);
+});
+
 app.Run();

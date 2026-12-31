@@ -33,3 +33,9 @@ Content-Type: application/json
 
 ### Database connection diagnostics
 GET {{HelpDesk.Api_HostAddress}}/api/diagnostics/database
+
+### Retrieve all categories
+GET {{HelpDesk.Api_HostAddress}}/api/categories
+
+### Retrieve a category
+GET {{HelpDesk.Api_HostAddress}}/api/categories/5af153c2-06ab-4911-8dbc-d7c8c6e75c75
